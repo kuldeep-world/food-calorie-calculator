@@ -41,5 +41,3 @@ Calorie values and calculations are approximate estimates and should not be cons
 **Kuldeep Vishwakarma**
 
 Computer Science & Engineering (AI & ML)
-
-⭐ If you like this project, consider giving it a star!
