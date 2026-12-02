@@ -63,12 +63,12 @@ class CalorieCalculatorApp:
             style.theme_use("clam")
         except tk.TclError:
             pass
-        style.configure("TLabel", background="#f4f7f5", font=("Segoe UI", 10))
+        style.configure("TLabel", background="#f4f7f5", font=("Helvetica", 10))
         style.configure("Header.TLabel", font=("Segoe UI", 20, "bold"),
-                        foreground="#176b4d", background="#f4f7f5")
+                        foreground="#1e176b", background="#f4f7f5")
         style.configure("TLabelframe", background="#f4f7f5")
         style.configure("TLabelframe.Label", font=("Segoe UI", 11, "bold"),
-                        foreground="#176b4d", background="#f4f7f5")
+                        foreground="#1e176b", background="#f4f7f5")
         style.configure("TButton", font=("Segoe UI", 10), padding=6)
 
         header = ttk.Label(root, text="Indian Diet & Calorie Calculator",
@@ -89,13 +89,13 @@ class CalorieCalculatorApp:
 
         self.age_var = tk.StringVar(value="19")
         self.sex_var = tk.StringVar(value="Male")
-        self.height_var = tk.StringVar(value="170")
+        self.height_var = tk.StringVar(value="178")
         self.weight_var = tk.StringVar(value="65")
         self.activity_var = tk.StringVar(value="Lightly active (1-3 days/week)")
         self.goal_var = tk.StringVar(value="Maintain weight")
 
         self.add_field(profile, "Age (years)", self.age_var, 0)
-        ttk.Label(profile, text="Sex for calorie equation").grid(
+        ttk.Label(profile, text="Sex").grid(
             row=1, column=0, sticky="w", pady=4)
         ttk.Combobox(profile, textvariable=self.sex_var, values=["Male", "Female"],
                      state="readonly", width=27).grid(row=1, column=1, sticky="ew", pady=4)
@@ -141,7 +141,7 @@ class CalorieCalculatorApp:
         ttk.Combobox(controls, textvariable=self.food_var, values=list(FOODS.keys()),
                      state="readonly", width=42).grid(row=1, column=0, sticky="ew", pady=4)
         self.servings_var = tk.StringVar(value="1")
-        ttk.Spinbox(controls, from_=0.25, to=20, increment=0.25,
+        ttk.Spinbox(controls, from_=1.0, to=20, increment=1.0,
                     textvariable=self.servings_var, width=10).grid(
                         row=1, column=1, sticky="w", padx=(10, 0), pady=4)
         ttk.Button(controls, text="Add food", command=self.add_food).grid(
@@ -169,8 +169,7 @@ class CalorieCalculatorApp:
             side="right", padx=(6, 0))
         ttk.Button(bottom, text="Clear today's log", command=self.clear_log).pack(side="right")
 
-        ttk.Label(root, text="Food calories are approximate. Actual values depend on recipe, portion, and oil.",
-                  foreground="#555555").pack(pady=(0, 10))
+
 
     @staticmethod
     def add_field(parent, label, variable, row):
@@ -275,3 +274,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = CalorieCalculatorApp(root)
     root.mainloop()
+
