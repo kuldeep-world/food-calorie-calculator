@@ -50,8 +50,8 @@ ACTIVITY_FACTORS = {
 class CalorieCalculatorApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Indian Diet & Calorie Calculator")
-        self.root.geometry("1000x720")
+        self.root.title("BMI & Calorie Calculator")
+        self.root.geometry("1280x720")
         self.root.minsize(850, 620)
         self.root.configure(bg="#f4f7f5")
 
@@ -71,10 +71,10 @@ class CalorieCalculatorApp:
                         foreground="#1e176b", background="#f4f7f5")
         style.configure("TButton", font=("Segoe UI", 10), padding=6)
 
-        header = ttk.Label(root, text="Indian Diet & Calorie Calculator",
+        header = ttk.Label(root, text="BMI & Calorie Calculator",
                            style="Header.TLabel")
         header.pack(pady=(14, 2))
-        ttk.Label(root, text="Track Indian meals • Estimate BMI • Plan daily calories").pack(
+        ttk.Label(root, text="Track your meals • Estimate BMI • Plan daily calories").pack(
             pady=(0, 12))
 
         main = ttk.Frame(root, padding=(14, 0, 14, 12))
@@ -90,9 +90,9 @@ class CalorieCalculatorApp:
         self.age_var = tk.StringVar(value="19")
         self.sex_var = tk.StringVar(value="Male")
         self.height_var = tk.StringVar(value="178")
-        self.weight_var = tk.StringVar(value="65")
+        self.weight_var = tk.StringVar(value="60")
         self.activity_var = tk.StringVar(value="Lightly active (1-3 days/week)")
-        self.goal_var = tk.StringVar(value="Maintain weight")
+        self.goal_var = tk.StringVar(value="Gain weight")
 
         self.add_field(profile, "Age (years)", self.age_var, 0)
         ttk.Label(profile, text="Sex").grid(
@@ -274,4 +274,3 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = CalorieCalculatorApp(root)
     root.mainloop()
-
